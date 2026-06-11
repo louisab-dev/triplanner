@@ -1,0 +1,24 @@
+{
+  "name": "@triplanner/auth",
+  "type": "module",
+  "exports": {
+    ".": {
+      "default": "./src/index.ts"
+    },
+    "./*": {
+      "default": "./src/*.ts"
+    }
+  },
+  "scripts": {},
+  "dependencies": {
+    "@triplanner/db": "workspace:*",
+    "@triplanner/env": "workspace:*",
+    "better-auth": "catalog:",
+    "dotenv": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@triplanner/config": "workspace:*",
+    "typescript": "catalog:"
+  }
+}

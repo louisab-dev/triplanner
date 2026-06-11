@@ -1,0 +1,59 @@
+model Plan {
+  id          Int      @id @default(autoincrement())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  raceName    String
+  raceType    String
+  raceDate    DateTime
+  planStart   DateTime
+  athleteId   String   @default("")
+  swimKm      Float    @default(0)
+  bikeKm      Float    @default(0)
+  runKm       Float    @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  sessions    PlanSession[]
+  feedback    FeedbackEntry[]
+
+  @@index([userId])
+  @@map("plan")
+}
+
+model PlanSession {
+  id         Int       @id @default(autoincrement())
+  planId     Int
+  plan       Plan      @relation(fields: [planId], references: [id], onDelete: Cascade)
+  weekIndex  Int
+  dayIndex   Int
+  type       String
+  name       String
+  duration   String
+  steps      String[]  @default([])
+
+  @@index([planId, weekIndex])
+  @@map("plan_session")
+}
+
+model FeedbackEntry {
+  id        Int      @id @default(autoincrement())
+  planId    Int
+  plan      Plan     @relation(fields: [planId], references: [id], onDelete: Cascade)
+  week      Int
+  date      DateTime
+  feedback  String
+
+  @@index([planId])
+  @@map("feedback_entry")
+}
+
+model UserIntegration {
+  id            Int      @id @default(autoincrement())
+  userId        String   @unique
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  icuApiKey     String   @default("")
+  icuAthleteId  String   @default("")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("user_integration")
+}
